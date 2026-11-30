@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>IMDb Movie Analytics Dashboard</title>
+
+    <link rel="stylesheet" href="{{url_for('static',filename="style.css")}}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <div class="logo">IMDB Analytics</div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="#">Dashboard</a>
+            <a href="#">About</a>
+        </nav>
+    </header>
+
+    <!-- Main Section -->
+    <main>
+
+        <section class="heading">
+            <h1>IMDb Movie Analytics Dashboard</h1>
+            <p>
+                Explore movie ratings, revenue,
+                genres and performance.
+            </p>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section class="dashboard-section">
+
+            <div class="dashboard-header">
+                <h2>Movie Dashboard</h2>
+
+                <button onclick="openFullscreen()">
+                    Full Screen
+                </button>
+            </div>
+
+            <div class="dashboard-container" id="dashboard">
+
+                <div class="loading">
+                    Loading Cognos Dashboard...
+                </div>
+
+                <iframe
+                    id="cognosFrame"
+                    src="https://us1.ca.analytics.ibm.com/bi/?perspective=dashboard&amp;pathRef=.my_folders%2FIMDB%2BAnalysis&amp;closeWindowOnLastView=true&amp;ui_appbar=false&amp;ui_navbar=false&amp;shareMode=embedded&amp;action=view&amp;mode=dashboard&amp;nav_filter=true" width="620" height="400" frameborder="0" gesture="media" allow="encrypted-media"
+                    title="IMDb Cognos Dashboard"
+                    allowfullscreen>
+                </iframe>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 IMDb Movie Analytics | Powered by IBM Cognos</p>
+    </footer>
+
+    <script>
+        function openFullscreen() {
+            const dashboard =
+                document.getElementById("dashboard");
+
+            if (dashboard.requestFullscreen) {
+                dashboard.requestFullscreen();
+            }
+        }
+    </script>
+
+</body>
+</html>
